@@ -1,0 +1,400 @@
+﻿.welcome {
+    height: 50px;
+    background-color: #ff0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    margin-top: 10px;
+}
+
+/*logo*/
+.logo {
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 30px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/*Thanh tìm kiếm*/
+.search-box {
+    position: relative;
+    display: block;
+    width: 500px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+    .search-box input {
+        width: 100%;
+        height: 100%;
+        border: none;
+        outline: none;
+        padding: 0 10px;
+    }
+
+    .search-box button {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: #fff;
+        border: none;
+        outline: none;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+        .search-box button i {
+            font-size: 18px;
+            color: #f197be;
+        }
+
+hr {
+    line-height: 1px;
+    background-color: #ccc;
+    opacity: 20%;
+}
+
+.dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: #ffffff;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    width: 150px;
+    display: none;
+    z-index: 1000;
+}
+
+    .dropdown a {
+        display: block;
+        padding: 10px;
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+        transition: background-color 0.3s;
+    }
+
+        .dropdown a:hover {
+            background-color: #f1f1f1;
+            color: #007BFF;
+        }
+
+.name {
+    cursor: pointer;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 600;
+    width: 100px;
+    right: 0;
+    width: 80px;
+    font-family: Arial, sans-serif;
+}
+
+    .name:hover {
+    }
+
+.container {
+    display: flex;
+    font-family: Arial, sans-serif;
+}
+
+/*Slidebar*/
+.Slidebar {
+    margin: 10px;
+    width: 25%;
+}
+
+.Sidebar a {
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    color: black;
+    position: relative;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+    .Sidebar a:hover {
+        background-color: #f2bdd4;
+    }
+
+
+.Sidebar i {
+    margin-right: 8px;
+}
+
+/*Login*/
+.login {
+    margin-top: 10px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 12px;
+    font-size: 16px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+    .login::after {
+        content: "";
+        z-index: -1;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: #333;
+        border-radius: 10px;
+        top: 0;
+        left: 0;
+    }
+
+    .login::before {
+        content: "";
+        background: linear-gradient( 45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #ff00cb, #ff0000 );
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        background-size: 600%;
+        z-index: -1;
+        width: calc(100% + 4px);
+        height: calc(100% + 4px);
+        filter: blur(8px);
+        animation: glowing 20s linear infinite;
+        transition: opacity 0.3s ease-in-out;
+        border-radius: 10px;
+        opacity: 1;
+    }
+
+@keyframes glowing {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.login:hover::before {
+    opacity: 1;
+}
+
+.login:active::after {
+    background: transparent;
+}
+
+.login:active {
+    color: #000;
+    font-weight: bold;
+}
+
+hr {
+    line-height: 1px;
+    background-color: #ccc;
+    opacity: 20%;
+}
+
+/* Phong cách chung cho profile */
+.profile-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.profile-info {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+    .profile-info h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+.username {
+    display: block;
+    font-size: 24px;
+    color: #f2bdd4;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.mail {
+    display: block;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Phong cách cho danh sách video */
+.uploaded-videos h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.video-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    padding: 1rem;
+}
+
+.video-thumbnail {
+    width: 100%; /* Đặt kích thước cố định cho khung */
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Ẩn các phần video nằm ngoài khung */
+    background-color: #000; /* Đặt màu nền để có hiệu ứng viền đen xung quanh video */
+    position: relative;
+    border-radius: 8px; /* Tùy chọn: bo góc khung */
+}
+
+    .video-thumbnail video {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+.video-info {
+    padding: 10px;
+}
+
+    .video-info h3 {
+        font-size: 20px;
+        margin: 5px 0;
+    }
+
+    .video-info p {
+        font-size: 16px;
+        color: #555;
+    }
+
+
+
+
+@media (max-width: 1024px) {
+    .welcome {
+        font-size: 15px;
+        transition: 0.3s ease-in-out;
+    }
+
+    .Sidebar .text {
+        display: none; /* Ẩn văn bản trong các liên kết */
+    }
+
+    .login-message {
+        display: none; /* Ẩn thông báo và nút đăng nhập */
+    }
+
+    .Sidebar .login {
+        display: none;
+    }
+
+    .Sidebar a {
+        justify-content: center; /* Căn giữa icon trên dòng */
+    }
+
+    .logo {
+        font-size: 18px;
+        transition: 0.3s ease-in-out;
+        margin-right: 5px;
+    }
+
+    .name {
+        padding: 0px 0px;
+        font-size: 12px;
+        margin-left: 10px;
+    }
+
+    .dropdown {
+        width: 100px;
+        top: 45px;
+    }
+
+        .dropdown a {
+            font-size: 12px;
+            padding: 8px;
+        }
+
+    .video-card {
+        width: 90%; /* Để mỗi thẻ video chiếm 90% chiều rộng màn hình */
+    }
+
+    h1 {
+        font-size: 1.5em; /* Giảm kích thước tiêu đề */
+    }
+}
+
+
+
+/* Desktop layout (từ 768px trở lên) */
+@media (min-width: 768px) {
+    .uploaded-videos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Mobile layout (dưới 768px) */
+@media (max-width: 700px) {
+
+
+    .uploaded-videos {
+        display: gird;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .video-item {
+        margin-bottom: 15px;
+    }
+
+    .video-info h3 {
+        font-size: 18px;
+    }
+
+    .video-info p {
+        font-size: 14px;
+    }
+}

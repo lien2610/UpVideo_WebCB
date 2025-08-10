@@ -1,0 +1,3 @@
+admin,admin@gmail.com,password
+kimlien,abc@2,12345678
+hungpeter,hung@2,hung3007

@@ -1,0 +1,151 @@
+<!--<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <form id="loginForm" onsubmit="return validateForm()">
+        <label for="username">Tên đăng nhập:</label>
+        <input type="text" id="username" name="username" required><br><br>
+
+        <label for="password">Mật khẩu:</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <label for="captcha">Mã xác nhận (phải chứa đúng 2 chữ số):</label>
+        <input type="text" id="captcha" name="captcha" maxlength="6" required>
+        <span id="captchaError" class="error"></span><br><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <script>
+        function validateForm() {
+            const captcha = document.getElementById("captcha").value;
+            const captchaError = document.getElementById("captchaError");
+
+            // Đếm số chữ số trong mã xác nhận
+            let digitCount = 0;
+            for (let i = 0; i < captcha.length; i++) {
+                if (!isNaN(captcha[i]) && captcha[i] !== ' ') { // Kiểm tra ký tự là số
+                    digitCount++;
+                }
+            }
+
+            // Kiểm tra có đúng 2 chữ số
+            if (digitCount !== 2) {
+                captchaError.textContent = "Mã xác nhận phải chứa đúng 2 chữ số.";
+                return false; // Ngăn submit nếu không hợp lệ
+            }
+
+            captchaError.textContent = "";  // Xóa thông báo lỗi nếu hợp lệ
+            return true;
+        }
+    </script>
+</body>
+</html>
+
+
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Login.aspx.cs" Inherits="Login" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách mã xác nhận</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <form id="loginForm" runat="server" onsubmit="return validateCaptcha()">
+        <label for="captchaInput">Nhập mã xác nhận (cần chứa đúng 2 chữ số):</label>
+        <asp:TextBox ID="captchaInput" runat="server" MaxLength="6"></asp:TextBox>
+        <span id="captchaError" class="error"></span><br><br>
+
+        <asp:Button ID="submitButton" runat="server" Text="Submit" OnClick="SubmitCaptcha" /><br><br>
+
+        <h3>Danh sách mã xác nhận:</h3>
+        <ul id="captchaList">
+            <% 
+                var accountList = Application["accountlist"] as List<string>;
+                if (accountList != null)
+                {
+                    int index = 1;
+                    foreach (var captcha in accountList)
+                    { 
+            %>
+                        <li><%= index++ %>. <%= captcha %></li>
+            <% 
+                    }
+                }
+            %>
+        </ul>
+    </form>
+
+    <script>
+        function validateCaptcha() {
+            const captcha = document.getElementById('<%= captchaInput.ClientID %>').value;
+            let digitCount = 0;
+
+            for (let i = 0; i < captcha.length; i++) {
+                if (!isNaN(captcha[i]) && captcha[i] !== ' ') {
+                    digitCount++;
+                }
+            }
+
+            const captchaError = document.getElementById("captchaError");
+            if (digitCount !== 2) {
+                captchaError.textContent = "Mã xác nhận phải chứa đúng 2 chữ số.";
+                return false;
+            }
+            captchaError.textContent = "";
+            return true;
+        }
+    </script>
+</body>
+</html>
+
+
+
+using System;
+using System.Collections.Generic;
+
+public partial class Login : System.Web.UI.Page
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        // Kiểm tra nếu danh sách chưa được khởi tạo
+        if (Application["accountlist"] == null)
+        {
+            Application["accountlist"] = new List<string>();
+        }
+    }
+
+    protected void SubmitCaptcha(object sender, EventArgs e)
+    {
+        string captcha = captchaInput.Text.Trim();
+
+        // Thêm mã xác nhận vào danh sách accountlist
+        var accountList = Application["accountlist"] as List<string>;
+        if (accountList != null && !string.IsNullOrEmpty(captcha))
+        {
+            accountList.Add(captcha);
+        }
+
+        // Đặt lại TextBox
+        captchaInput.Text = "";
+    }
+}
+
+--!>
